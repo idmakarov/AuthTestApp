@@ -1,0 +1,81 @@
+using System;
+using Avalonia;
+using Avalonia.Controls.ApplicationLifetimes;
+using System.Net.Http;
+using Avalonia.Markup.Xaml;
+using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Options;
+using TestApp.Models;
+using TestApp.Services;
+using TestApp.ViewModels;
+using TestApp.Views;
+
+namespace TestApp;
+
+public partial class App : Application
+{
+    public override void Initialize()
+    {
+        AvaloniaXamlLoader.Load(this);
+    }
+
+    public override void OnFrameworkInitializationCompleted()
+    {
+        var configuration = new ConfigurationBuilder()
+            .SetBasePath(AppContext.BaseDirectory)
+            .AddJsonFile("appsettings.json", optional: false, reloadOnChange: true)
+            .Build();
+        
+        var services = new ServiceCollection();
+        ConfigureServices(services, configuration);
+        var serviceProvider = services.BuildServiceProvider();
+
+        if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
+        {
+            desktop.MainWindow = new MainWindow
+            {
+                DataContext = serviceProvider.GetRequiredService<MainWindowViewModel>(),
+            };
+        }
+
+        base.OnFrameworkInitializationCompleted();
+    }
+    
+    private void ConfigureServices(IServiceCollection services, IConfigurationRoot configuration)
+    {
+        if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime)
+            services.AddSingleton<IApplicationLifetime>(_ => ApplicationLifetime);
+        
+        services.Configure<ApiSettings>(configuration.GetSection(ApiSettings.SectionName));
+
+        const string apiName = "FakeApi";
+        services.AddHttpClient(apiName, (sp, client) =>
+        {
+            var settings = sp.GetRequiredService<IOptions<ApiSettings>>().Value;
+            client.BaseAddress = new Uri(settings.BaseUrl);
+            client.Timeout = TimeSpan.FromSeconds(settings.TimeoutSeconds);
+            
+            if (!string.IsNullOrWhiteSpace(settings.DemoKey))
+                client.DefaultRequestHeaders.Add("X-Demo-Key", settings.DemoKey);
+            
+            client.DefaultRequestHeaders.Accept.Add(
+                new System.Net.Http.Headers.MediaTypeWithQualityHeaderValue("application/json"));
+        });
+
+        services.AddSingleton<IAuthService>(sp =>
+        {
+            var factory = sp.GetRequiredService<IHttpClientFactory>();
+            var httpClient = factory.CreateClient(apiName);
+            return new AuthService(httpClient);
+        });
+        
+        services.AddSingleton<IDialogService, DialogService>();
+
+        services.AddTransient<MainWindowViewModel>();
+        services.AddTransient<RegisterViewModel>();
+        services.AddTransient<AuthViewModel>();
+        services.AddTransient<ProfileViewModel>();
+        services.AddTransient<AboutViewModel>();
+    }
+}

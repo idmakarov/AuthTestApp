@@ -1,0 +1,64 @@
+<UserControl x:Class="TestApp.Views.AuthView"
+             xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:TestApp.ViewModels"
+             x:DataType="vm:AuthViewModel">
+
+    <Grid>
+        <Grid IsVisible="{Binding !IsAuthenticated}"
+              RowDefinitions="Auto, *, Auto">
+            <StackPanel Grid.Row="0"
+                        Spacing="12">
+                <TextBlock Margin="0,0,0,8"
+                           HorizontalAlignment="Center"
+                           FontSize="18"
+                           FontWeight="SemiBold"
+                           Text="Авторизация" />
+
+                <TextBox PlaceholderText="Email"
+                         Text="{Binding Email}" />
+
+                <TextBox PasswordChar="•"
+                         PlaceholderText="Пароль"
+                         Text="{Binding Password}" />
+
+                <Button Padding="0,8"
+                        HorizontalAlignment="Stretch"
+                        HorizontalContentAlignment="Center"
+                        Command="{Binding LoginCommand}"
+                        Content="Login" />
+
+                <TextBlock FontSize="12"
+                           Foreground="#D32F2F"
+                           IsVisible="{Binding ErrorMessage,
+                                               Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
+                           Text="{Binding ErrorMessage}"
+                           TextWrapping="Wrap" />
+            </StackPanel>
+
+            <Button Grid.Row="2"
+                    Padding="0,8"
+                    HorizontalAlignment="Stretch"
+                    HorizontalContentAlignment="Center"
+                    Command="{Binding OpenRegisterCommand}"
+                    Content="Регистрация" />
+        </Grid>
+
+        <StackPanel VerticalAlignment="Center"
+                    IsVisible="{Binding IsAuthenticated}"
+                    Spacing="16">
+            <TextBlock HorizontalAlignment="Center"
+                       FontSize="16"
+                       FontWeight="Medium"
+                       Text="Вы успешно вошли в систему"
+                       TextWrapping="Wrap" />
+
+            <Button Padding="0,8"
+                    HorizontalAlignment="Stretch"
+                    HorizontalContentAlignment="Center"
+                    Command="{Binding LogoutCommand}"
+                    Content="Выйти" />
+        </StackPanel>
+    </Grid>
+
+</UserControl>

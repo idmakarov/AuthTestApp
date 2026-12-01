@@ -1,0 +1,69 @@
+<UserControl x:Class="TestApp.Views.ProfileView"
+             xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:TestApp.ViewModels"
+             x:DataType="vm:ProfileViewModel">
+
+    <Grid>
+        <TextBlock HorizontalAlignment="Center"
+                   VerticalAlignment="Center"
+                   FontSize="16"
+                   Foreground="#666666"
+                   IsVisible="{Binding !IsAuthenticated}"
+                   Text="Пожалуйста, авторизуйтесь или зарегистрируйтесь, чтобы увидеть данные профиля."
+                   TextAlignment="Center"
+                   TextWrapping="Wrap" />
+
+        <StackPanel IsVisible="{Binding IsAuthenticated}"
+                    Spacing="16">
+            <TextBlock FontSize="20"
+                       FontWeight="SemiBold"
+                       Text="Профиль пользователя" />
+
+            <StackPanel Orientation="Horizontal"
+                        Spacing="20">
+                <Border Width="96"
+                        Height="96"
+                        Background="#EFEFEF"
+                        BorderBrush="#CCCCCC"
+                        BorderThickness="1"
+                        ClipToBounds="True"
+                        CornerRadius="48">
+                    <Image Source="{Binding AvatarBitmap}"
+                           Stretch="UniformToFill" />
+                </Border>
+
+                <StackPanel VerticalAlignment="Center"
+                            Spacing="8">
+                    <StackPanel Orientation="Horizontal"
+                                Spacing="6">
+                        <TextBlock FontWeight="SemiBold"
+                                   Text="ID:" />
+                        <TextBlock Text="{Binding CurrentUser?.Id}" />
+                    </StackPanel>
+
+                    <StackPanel Orientation="Horizontal"
+                                Spacing="6">
+                        <TextBlock FontWeight="SemiBold"
+                                   Text="Имя:" />
+                        <TextBlock Text="{Binding CurrentUser?.Name}" />
+                    </StackPanel>
+
+                    <StackPanel Orientation="Horizontal"
+                                Spacing="6">
+                        <TextBlock FontWeight="SemiBold"
+                                   Text="Email:" />
+                        <TextBlock Text="{Binding CurrentUser?.Email}" />
+                    </StackPanel>
+
+                    <StackPanel Orientation="Horizontal"
+                                Spacing="6">
+                        <TextBlock FontWeight="SemiBold"
+                                   Text="Роль:" />
+                        <TextBlock Text="{Binding CurrentUser?.Role}" />
+                    </StackPanel>
+                </StackPanel>
+            </StackPanel>
+        </StackPanel>
+    </Grid>
+</UserControl>
