@@ -9,6 +9,7 @@
         <entry key="TestApp/Views/DialogWindow.axaml" value="TestApp/TestApp.csproj" />
         <entry key="TestApp/Views/MainWindow.axaml" value="TestApp/TestApp.csproj" />
         <entry key="TestApp/Views/ProfileView.axaml" value="TestApp/TestApp.csproj" />
+        <entry key="TestApp/Views/RegisterView.axaml" value="TestApp/TestApp.csproj" />
         <entry key="TestApp/Views/RegisterWindow.axaml" value="TestApp/TestApp.csproj" />
       </map>
     </option>
