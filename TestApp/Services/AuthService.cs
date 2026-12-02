@@ -29,7 +29,7 @@ public partial class AuthService(IApiClient apiClient) : ObservableObject, IAuth
         apiClient.SetBearerToken(response.AccessToken);
         
         _refreshToken = response.RefreshToken;
-        CurrentUser = response.User;
+        CurrentUser = await FetchMeAsync(ct); // here comes the avatar
         AuthStateChanged?.Invoke();
     }
 
