@@ -7,4 +7,4 @@ public record LoginResponseDto(
     [property: JsonPropertyName("refresh_token")] string RefreshToken,
     [property: JsonPropertyName("token_type")] string TokenType,
     [property: JsonPropertyName("expires_in")] int ExpiresIn,
-    [property: JsonPropertyName("user")] UserDto User);
+    [property: JsonPropertyName("user")] UserDto? User);

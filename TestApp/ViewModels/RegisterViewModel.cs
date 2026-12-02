@@ -42,6 +42,7 @@ public partial class RegisterViewModel(IAuthService authService) : ViewModelBase
             await authService.RegisterAndLoginAsync(Email.Trim(), Name.Trim(), Password, ct);
             RequestClose?.Invoke(true);
         }
+        catch (OperationCanceledException) { }
         catch (Exception ex)
         {
             ErrorMessage = ex.Message;
