@@ -21,7 +21,7 @@
             <TextBlock VerticalAlignment="Center"
                        FontWeight="SemiBold"
                        Text="GitHub:" />
-            <HyperlinkButton Content="idmakarov"
+            <HyperlinkButton Content="{Binding GitHubText}"
                              NavigateUri="{Binding GitHubUrl}" />
         </StackPanel>
 
@@ -30,7 +30,7 @@
             <TextBlock VerticalAlignment="Center"
                        FontWeight="SemiBold"
                        Text="Telegram:" />
-            <HyperlinkButton Content="imadiwici"
+            <HyperlinkButton Content="{Binding TelegramText}"
                              NavigateUri="{Binding TelegramUrl}" />
         </StackPanel>
     </StackPanel>

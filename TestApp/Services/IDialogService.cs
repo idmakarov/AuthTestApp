@@ -1,6 +1,6 @@
 using System;
 using System.Threading.Tasks;
-using CommunityToolkit.Mvvm.ComponentModel;
+using TestApp.ViewModels;
 
 namespace TestApp.Services;
 
@@ -12,5 +12,5 @@ public interface IClosableDialog
 
 public interface IDialogService
 {
-    Task<bool?> ShowDialogAsync<TViewModel>() where TViewModel : ObservableObject, IClosableDialog;
+    Task<bool?> ShowDialogAsync<TViewModel>() where TViewModel : ViewModelBase, IClosableDialog;
 }

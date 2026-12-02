@@ -49,27 +49,27 @@ public partial class App : Application
         
         services.Configure<ApiSettings>(configuration.GetSection(ApiSettings.SectionName));
 
-        const string apiName = "FakeApi";
-        services.AddHttpClient(apiName, (sp, client) =>
+        services.AddHttpClient("FakeApi", (sp, client) =>
         {
             var settings = sp.GetRequiredService<IOptions<ApiSettings>>().Value;
             client.BaseAddress = new Uri(settings.BaseUrl);
             client.Timeout = TimeSpan.FromSeconds(settings.TimeoutSeconds);
             
-            if (!string.IsNullOrWhiteSpace(settings.DemoKey))
-                client.DefaultRequestHeaders.Add("X-Demo-Key", settings.DemoKey);
-            
-            client.DefaultRequestHeaders.Accept.Add(
-                new System.Net.Http.Headers.MediaTypeWithQualityHeaderValue("application/json"));
+            // if (!string.IsNullOrWhiteSpace(settings.DemoKey))
+            //     client.DefaultRequestHeaders.Add("X-Demo-Key", settings.DemoKey);
+            //
+            // client.DefaultRequestHeaders.Accept.Add(
+            //     new System.Net.Http.Headers.MediaTypeWithQualityHeaderValue("application/json"));
         });
 
-        services.AddSingleton<IAuthService>(sp =>
+        services.AddSingleton<IApiClient>(sp =>
         {
             var factory = sp.GetRequiredService<IHttpClientFactory>();
-            var httpClient = factory.CreateClient(apiName);
-            return new AuthService(httpClient);
+            var httpClient = factory.CreateClient("FakeApi");
+            return new ApiClient(httpClient);
         });
         
+        services.AddSingleton<IAuthService, AuthService>();
         services.AddSingleton<IDialogService, DialogService>();
 
         services.AddTransient<MainWindowViewModel>();

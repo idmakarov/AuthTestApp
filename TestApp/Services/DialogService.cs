@@ -1,8 +1,8 @@
 using System;
 using System.Threading.Tasks;
 using Avalonia.Controls.ApplicationLifetimes;
-using CommunityToolkit.Mvvm.ComponentModel;
 using Microsoft.Extensions.DependencyInjection;
+using TestApp.ViewModels;
 using TestApp.Views;
 
 namespace TestApp.Services;
@@ -11,7 +11,7 @@ public class DialogService(
     IServiceProvider serviceProvider,
     IApplicationLifetime appLifeTime) : IDialogService
 {
-    public async Task<bool?> ShowDialogAsync<TViewModel>() where TViewModel : ObservableObject, IClosableDialog
+    public async Task<bool?> ShowDialogAsync<TViewModel>() where TViewModel : ViewModelBase, IClosableDialog
     {
         var lifetime = appLifeTime as IClassicDesktopStyleApplicationLifetime;
         var topLevel = lifetime?.MainWindow;

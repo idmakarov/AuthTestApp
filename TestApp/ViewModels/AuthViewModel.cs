@@ -7,7 +7,7 @@ using TestApp.Services;
 
 namespace TestApp.ViewModels;
 
-public partial class AuthViewModel : ObservableObject, IDisposable
+public partial class AuthViewModel : ViewModelBase, IDisposable
 {
     private readonly IAuthService _authService;
     private readonly IDialogService _dialogService;
