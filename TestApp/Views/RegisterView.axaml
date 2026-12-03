@@ -1,9 +1,12 @@
 <UserControl x:Class="TestApp.Views.RegisterView"
              xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:vm="using:TestApp.ViewModels"
              Width="380"
-             x:DataType="vm:RegisterViewModel">
+             x:DataType="vm:RegisterViewModel"
+             mc:Ignorable="d">
     <StackPanel Margin="24"
                 Spacing="14">
         <TextBlock FontSize="20"
@@ -41,5 +44,9 @@
                 HorizontalContentAlignment="Center"
                 Command="{Binding RegisterCommand}"
                 Content="Зарегистрироваться" />
+
+        <ProgressBar Height="4"
+                     IsIndeterminate="True"
+                     IsVisible="{Binding RegisterCommand.IsRunning}" />
     </StackPanel>
 </UserControl>

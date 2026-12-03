@@ -55,11 +55,11 @@ public partial class App : Application
             client.BaseAddress = new Uri(settings.BaseUrl);
             client.Timeout = TimeSpan.FromSeconds(settings.TimeoutSeconds);
             
-            // if (!string.IsNullOrWhiteSpace(settings.DemoKey))
-            //     client.DefaultRequestHeaders.Add("X-Demo-Key", settings.DemoKey);
-            //
-            // client.DefaultRequestHeaders.Accept.Add(
-            //     new System.Net.Http.Headers.MediaTypeWithQualityHeaderValue("application/json"));
+            if (!string.IsNullOrWhiteSpace(settings.DemoKey))
+                client.DefaultRequestHeaders.Add("X-Demo-Key", settings.DemoKey);
+            
+            client.DefaultRequestHeaders.Accept.Add(
+                new System.Net.Http.Headers.MediaTypeWithQualityHeaderValue("application/json"));
         });
 
         services.AddSingleton<IApiClient>(sp =>

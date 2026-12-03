@@ -21,11 +21,11 @@ public partial class MainWindowViewModel : ViewModelBase
     {
         AuthViewModel = authViewModel;
 
-        Pages = new ObservableCollection<PageViewModelBase>
-        {
+        Pages =
+        [
             profileViewModel,
             aboutViewModel
-        };
+        ];
         CurrentPage = Pages.First();
     }
 

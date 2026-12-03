@@ -1,14 +1,7 @@
-using System;
 using System.Threading.Tasks;
 using TestApp.ViewModels;
 
 namespace TestApp.Services;
-
-public interface IClosableDialog
-{
-    string Title => string.Empty;
-    event Action<bool?>? RequestClose;
-}
 
 public interface IDialogService
 {
